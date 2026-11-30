@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<div class="draft-note">Черновик от 25.11. Цены пробные. Пунктирной рамкой отмечено то, что нужно уточнить у Юлии.</div>
+<div class="draft-note">Черновик от 30.11. Цены пробные. Пунктирной рамкой отмечено то, что нужно уточнить у Юлии.</div>
 
 <!-- НАЧАЛО БЛОКА ДЛЯ ELEMENTOR -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -97,6 +97,40 @@
 #jlw .first .hero-frame > p, #jlw .first .hero-frame > h1 { text-shadow: 0 1px 2px rgba(18,41,31,.55), 0 0 22px rgba(18,41,31,.8); }
 #jlw .first .hero-frame h1 .shine { text-shadow: none; }
 @keyframes jlwBgZoom { from { transform: scale(1); } to { transform: scale(1.08); } }
+
+/* вечерние блоки (вариант 3, выбор Насти 30.11): под каждым блоком своя размытая картина.
+   Картина стоит на месте, а блок едет поверх неё, как окно; затемнение 0,74 держит контраст текста не ниже 4,7:1 */
+#jlw .night { isolation: isolate; background: #12291F; color: var(--bel); }
+#jlw .night > .sbg { position: absolute; inset: 0; z-index: -1; clip-path: inset(0); pointer-events: none; }
+#jlw .night > .sbg > img { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100lvh; max-width: none; object-fit: cover; }
+#jlw .night > .sbg::after { content: ""; position: absolute; inset: 0; background: rgba(18,41,31,.74); }
+#jlw .night h2, #jlw .night h3, #jlw .night h4 { color: var(--bel); }
+#jlw .night .g { color: var(--gold); }
+#jlw .night .kicker { color: var(--lgold); }
+#jlw .night .lead { color: rgba(250,247,239,.95); }
+#jlw .night .marks b { color: var(--lgold); }
+#jlw .night .marks li::before { border-color: var(--gold); }
+#jlw .night .link-small, #jlw .night .note, #jlw .night .step p { color: rgba(250,247,239,.78); }
+#jlw .night .note { border-top-color: rgba(212,178,106,.4); }
+#jlw .night .ico { color: var(--gold); }
+#jlw .night .box, #jlw .night .cert-card, #jlw .night .navgrid a { background: rgba(18,41,31,.6); border-color: rgba(212,178,106,.5); color: var(--bel); }
+#jlw .night .navgrid a:hover { background: rgba(30,70,54,.85); border-color: var(--gold); }
+#jlw .night .navgrid a.hl { background: var(--gold); border-color: var(--gold); color: var(--el); }
+#jlw .night .navgrid a.hl .ico { color: var(--el); }
+#jlw .night .cert-card .ph { box-shadow: 0 10px 24px -12px rgba(0,0,0,.75); }
+#jlw .night .price { border-top-color: rgba(212,178,106,.4); }
+#jlw .night .price s { color: rgba(250,247,239,.65); }
+#jlw .night .price s::after { background: var(--gold); }
+#jlw .night .price b { color: var(--gold); }
+#jlw .night .btn--line { background-image: linear-gradient(var(--gold), var(--gold)); color: var(--bel); border-color: rgba(250,247,239,.6); }
+#jlw .night .btn--line:hover { color: var(--el); border-color: var(--gold); }
+#jlw .night .collage figure, #jlw .night .gallery figure { border-color: rgba(212,178,106,.5); }
+#jlw .night .todo { color: var(--lgold); background: rgba(212,178,106,.16); border-color: var(--gold); }
+#jlw .night .portrait { --bel: #12291F; }
+#jlw .night.sep::after { background: #12291F; border-color: var(--gold); }
+@media (min-width: 760px) {
+  #jlw .night .box, #jlw .night .cert-card, #jlw .night .navgrid a { background: rgba(18,41,31,.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+}
 #jlw .snow { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 0; }
 #jlw .flake { position: absolute; top: -40px; color: rgba(236,216,162,.5); animation: jlwFall linear infinite; }
 #jlw .flake svg { width: 100%; height: 100%; display: block; }
@@ -258,7 +292,7 @@
   </section>
   </div>
 
-  <section id="jlw-nav" class="linen">
+  <section id="jlw-nav" class="night"><div class="sbg" aria-hidden="true"><img src="img/fon-vetvi.jpg" alt="" decoding="async" style="object-position: 62% 50%"></div>
     <div class="wrap">
       <p class="kicker">Зимний солнцеворот</p>
       <h2>Свет <span class="g">возвращается</span></h2>
@@ -272,7 +306,7 @@
     </div>
   </section>
 
-  <section id="jlw-candles" class="linen sep">
+  <section id="jlw-candles" class="night sep"><div class="sbg" aria-hidden="true"><img src="img/fon-ogon.jpg" alt="" decoding="async" style="object-position: 85% 60%"></div>
     <div class="wrap course">
       <div class="collage">
         <figure class="rv-img"><img src="img/kurs-svechi-1.jpg" alt="Четыре свечи из вощины с травами и украшениями" loading="lazy"></figure>
@@ -316,7 +350,7 @@
     </div>
   </section>
 
-  <section id="jlw-paintings" class="linen sep">
+  <section id="jlw-paintings" class="night sep"><div class="sbg" aria-hidden="true"><img src="img/fon-okno.jpg" alt="" decoding="async" style="object-position: 85% 45%"></div>
     <div class="wrap course course--rev">
       <div class="gallery">
         <figure class="rv-img"><img src="img/kartina-verit-v-chudesa.jpg" alt="Картина «Верить в чудеса»" loading="lazy"><figcaption>«Верить в чудеса», 40×50</figcaption></figure>
@@ -348,7 +382,7 @@
     </div>
   </section>
 
-  <section id="jlw-matr" class="linen sep">
+  <section id="jlw-matr" class="night sep"><div class="sbg" aria-hidden="true"><img src="img/fon-masterskaya.jpg" alt="" decoding="async" style="object-position: 60% 55%"></div>
     <div class="wrap course">
       <div class="collage">
         <figure class="rv-img"><img src="img/matr-1.jpg" alt="Спиридон-Солнцеворот с колесом в руках" loading="lazy"><figcaption>Спиридон-Солнцеворот</figcaption></figure>
@@ -393,7 +427,7 @@
     </div>
   </section>
 
-  <section id="jlw-cert" class="linen sep">
+  <section id="jlw-cert" class="night sep"><div class="sbg" aria-hidden="true"><img src="img/fon-vetvi.jpg" alt="" decoding="async" style="object-position: 25% 45%"></div>
     <div class="wrap">
       <p class="kicker">Подарок близким</p>
       <h2>Подарочный <span class="g">сертификат</span></h2>
@@ -438,7 +472,7 @@
     </div>
   </section>
 
-  <section id="jlw-how" class="linen sep">
+  <section id="jlw-how" class="night sep"><div class="sbg" aria-hidden="true"><img src="img/fon-les.jpg" alt="" decoding="async" style="object-position: 55% 65%"></div>
     <div class="wrap">
       <p class="kicker">Как купить</p>
       <h2>Три <span class="g">шага</span></h2>
@@ -461,7 +495,7 @@
     </div>
   </section>
 
-  <section class="linen sep">
+  <section class="night sep"><div class="sbg" aria-hidden="true"><img src="img/fon-les.jpg" alt="" decoding="async" style="object-position: 80% 40%"></div>
     <div class="wrap about">
       <div class="portrait rv-img"><img src="img/julia-ogni.jpg" alt="Юлия Леус с новогодней гирляндой" loading="lazy"></div>
       <div class="text">
