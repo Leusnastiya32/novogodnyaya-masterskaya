@@ -181,6 +181,15 @@
 #jlw .cert-card:nth-child(4) .ph::after { animation-delay: 5.1s; }
 @keyframes jlwCertShine { 0%, 60% { background-position: 100% 0; } 100% { background-position: 0 0; } }
 #jlw .cert-card img { width: 100%; }
+#jlw .cert-card .ph[data-full] { cursor: zoom-in; }
+#jlw .cert-card .ph[data-full]:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+#jlw .cert-card .zoom { display: inline-block; margin-top: 8px; font-size: 14px; color: var(--sage); text-decoration: underline; text-underline-offset: 3px; cursor: zoom-in; background: none; border: 0; padding: 0; font-family: inherit; }
+#jlw .night .cert-card .zoom { color: var(--lgold); }
+.jlw-lb { position: fixed; inset: 0; z-index: 9999; display: flex; align-items: center; justify-content: center; padding: 56px 12px 12px; background: rgba(10,24,18,.92); opacity: 0; transition: opacity .25s ease; }
+.jlw-lb.on { opacity: 1; }
+.jlw-lb img { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 12px; box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+.jlw-lb button { position: absolute; top: 10px; right: 12px; font: 500 16px/1 'Onest', system-ui, sans-serif; color: #FAF7EF; background: rgba(250,247,239,.12); border: 1px solid rgba(212,178,106,.7); border-radius: 999px; padding: 10px 18px; cursor: pointer; }
+
 #jlw .cert-card h3 { margin-bottom: .3em; }
 #jlw .cert-card p { font-size: 15px; margin-bottom: .6em; }
 
@@ -481,28 +490,28 @@
 
       <div class="certs">
         <article class="cert-card" id="jlw-cert-svechi">
-          <div class="ph rv-img"><img src="img/cert-svechi.jpg" alt="Подарочный сертификат на курс «Энергия живого огня»" loading="lazy"></div>
+          <div class="ph rv-img" role="button" tabindex="0" aria-label="Открыть сертификат крупно" data-full="img/cert-svechi-big.jpg"><img src="img/cert-svechi.jpg" alt="Подарочный сертификат на курс «Энергия живого огня»" loading="lazy"></div>
           <div>
             <h3>На курс «Энергия живого огня»</h3>
             <p>Славянские свечи своими руками: четыре свечи, работа с воском, травами и намерением.</p>
           </div>
         </article>
         <article class="cert-card" id="jlw-cert-kartiny">
-          <div class="ph rv-img"><img src="img/cert-kartiny.jpg" alt="Подарочный сертификат на ресурсную картину" loading="lazy"></div>
+          <div class="ph rv-img" role="button" tabindex="0" aria-label="Открыть сертификат крупно" data-full="img/cert-kartiny-big.jpg"><img src="img/cert-kartiny.jpg" alt="Подарочный сертификат на ресурсную картину" loading="lazy"></div>
           <div>
             <h3>На ресурсную картину</h3>
             <p>Получатель сам выберет картину из каталога авторских работ Юлии. Если картина дороже номинала, разницу можно доплатить.</p>
           </div>
         </article>
         <article class="cert-card" id="jlw-cert-matr">
-          <div class="ph rv-img"><img src="img/cert-matryoshka.jpg" alt="Подарочный сертификат на курс «Матрёшка благополучия»" loading="lazy"></div>
+          <div class="ph rv-img" role="button" tabindex="0" aria-label="Открыть сертификат крупно" data-full="img/cert-matryoshka-big.jpg"><img src="img/cert-matryoshka.jpg" alt="Подарочный сертификат на курс «Матрёшка благополучия»" loading="lazy"></div>
           <div>
             <h3>На курс «Матрёшка благополучия»</h3>
             <p>Семь народных оберегов своими руками и знакомство с зимними славянскими традициями.</p>
           </div>
         </article>
         <article class="cert-card" id="jlw-cert-univ">
-          <div class="ph rv-img"><img src="img/cert-universal.jpg" alt="Универсальный подарочный сертификат" loading="lazy"></div>
+          <div class="ph rv-img" role="button" tabindex="0" aria-label="Открыть сертификат крупно" data-full="img/cert-universal-big.jpg"><img src="img/cert-universal.jpg" alt="Универсальный подарочный сертификат" loading="lazy"></div>
           <div>
             <h3>Универсальный</h3>
             <p>Получатель сам выберет подарок: курс по свечам, ресурсную картину, «Матрёшку благополучия» или календарь «Древоскоп 2027».</p>
@@ -585,6 +594,34 @@
       if (t) { e.preventDefault(); t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }
     });
   });
+
+  // сертификаты: крупный просмотр по нажатию
+  (function () {
+    var last = null;
+    function open(src, alt) {
+      last = document.activeElement;
+      var lb = document.createElement('div');
+      lb.className = 'jlw-lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', alt || 'Сертификат');
+      lb.innerHTML = '<button type="button">Закрыть</button><img alt="">';
+      lb.querySelector('img').src = src; lb.querySelector('img').alt = alt || '';
+      function close() { lb.remove(); document.removeEventListener('keydown', key); document.documentElement.style.overflow = ''; if (last) last.focus(); }
+      function key(e) { if (e.key === 'Escape') close(); }
+      lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'BUTTON') close(); });
+      document.addEventListener('keydown', key);
+      document.documentElement.style.overflow = 'hidden';
+      document.body.appendChild(lb);
+      requestAnimationFrame(function () { lb.classList.add('on'); });
+      lb.querySelector('button').focus();
+    }
+    root.querySelectorAll('.ph[data-full]').forEach(function (ph) {
+      var img = ph.querySelector('img');
+      var go = function () { open(ph.getAttribute('data-full'), img ? img.alt : ''); };
+      ph.addEventListener('click', go);
+      ph.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+      var txt = ph.nextElementSibling;
+      if (txt) { var b = document.createElement('button'); b.type = 'button'; b.className = 'zoom'; b.textContent = 'Посмотреть крупно'; b.addEventListener('click', go); txt.appendChild(b); }
+    });
+  })();
   if (reduce) return;
 
   // снег в первом экране и в подвале
