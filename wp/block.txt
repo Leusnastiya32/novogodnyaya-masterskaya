@@ -661,8 +661,9 @@ body { margin: 0; background: #FAF7EF; overflow-x: hidden; }
           });
           parent.replaceChild(frag, node);
         } else if (node.nodeType === 1) {
-          if (/\s/.test(node.textContent.trim()) && !node.classList.contains('shine')) { walk(node); }
-          else { var holder = document.createTextNode(''); parent.replaceChild(holder, node); parent.replaceChild(box(node), holder); }
+          // без двойного амперсанда: WordPress портит его в этой строке
+          if (!/\s/.test(node.textContent.trim()) || node.classList.contains('shine')) { var holder = document.createTextNode(''); parent.replaceChild(holder, node); parent.replaceChild(box(node), holder); }
+          else { walk(node); }
         }
       });
     })(h);
